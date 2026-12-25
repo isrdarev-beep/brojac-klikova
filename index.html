@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brojač klikova</title>
+</head>
+<body>
+  <button id="brojac" type="button">Broj klikova: 0</button>
+
+  <script>
+    let brojKlikova = 0;
+    const gumb = document.getElementById("brojac");
+
+    gumb.addEventListener("click", () => {
+      brojKlikova++;
+      gumb.textContent = `Broj klikova: ${brojKlikova}`;
+    });
+  </script>
+</body>
+</html>
