@@ -4,17 +4,85 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Brojač klikova</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #173b2a;
+      background: #f3f8f3;
+      font-family: system-ui, sans-serif;
+    }
+
+    h1 {
+      margin: 0;
+      padding: 2rem 1rem;
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      text-align: center;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 1rem;
+    }
+
+    button {
+      min-width: 13rem;
+      padding: 1.25rem 2rem;
+      border: 0;
+      border-radius: 1rem;
+      color: white;
+      background: #218c4a;
+      box-shadow: 0 0.5rem 1.25rem #173b2a26;
+      font: inherit;
+      font-size: 1.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+
+    button:hover {
+      background: #176f39;
+      transform: translateY(-2px);
+    }
+
+    button:focus-visible {
+      outline: 3px solid #173b2a;
+      outline-offset: 4px;
+    }
+
+    #brojac {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+  </style>
 </head>
 <body>
-  <button id="brojac" type="button">Broj klikova: 0</button>
+  <h1>Brojač klikova</h1>
+  <main>
+    <button id="gumb" type="button">Klikni me!</button>
+    <p id="brojac" aria-live="polite">Broj klikova: 0</p>
+  </main>
 
   <script>
     let brojKlikova = 0;
-    const gumb = document.getElementById("brojac");
+    const gumb = document.getElementById("gumb");
+    const brojac = document.getElementById("brojac");
 
     gumb.addEventListener("click", () => {
       brojKlikova++;
-      gumb.textContent = `Broj klikova: ${brojKlikova}`;
+      brojac.textContent = `Broj klikova: ${brojKlikova}`;
     });
   </script>
 </body>
